@@ -1,0 +1,101 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f1117;
+  color: #e8ecf3;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 24px;
+  text-align: center;
+  background: #171a23;
+  border: 1px solid #252a36;
+  border-radius: 16px;
+}
+
+.label {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7c869c;
+}
+
+.clock {
+  font-size: 4.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 8px 0 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: 1px solid #2f3646;
+  border-radius: 10px;
+  background: #1f2430;
+  color: #e8ecf3;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #2a3140;
+}
+
+.btn.primary {
+  background: #2e9bf0;
+  border-color: #2e9bf0;
+  color: #0b1018;
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  background: #48aaf5;
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid #2f3646;
+  border-radius: 999px;
+  background: transparent;
+  color: #9aa5b8;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: #2e9bf0;
+  border-color: #2e9bf0;
+  color: #0b1018;
+}
+
+.cycles {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: #7c869c;
+}

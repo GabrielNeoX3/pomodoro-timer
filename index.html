@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer de Foco — Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <p class="label" id="mode">Foco</p>
+    <h1 class="clock" id="clock">25:00</h1>
+
+    <div class="controls">
+      <button id="start" class="btn primary">Iniciar</button>
+      <button id="reset" class="btn">Zerar</button>
+    </div>
+
+    <div class="modes">
+      <button class="chip active" data-minutes="25">Foco 25</button>
+      <button class="chip" data-minutes="5">Pausa 5</button>
+      <button class="chip" data-minutes="15">Pausa 15</button>
+    </div>
+
+    <p class="cycles">Ciclos concluídos: <span id="cycles">0</span></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

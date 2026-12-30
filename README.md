@@ -7,7 +7,7 @@ Timer Pomodoro em HTML, CSS e JavaScript puro, sem bibliotecas.
 - Conta 25 minutos de foco, 5 de pausa curta ou 15 de pausa longa
 - Botão de iniciar/pausar e de zerar
 - Avisa com um bipe quando o ciclo termina
-- Conta quantos ciclos foram concluídos na sessão
+- Conta quantos ciclos foram concluídos no dia e salva no localStorage
 - Mostra o tempo restante no título da aba do navegador
 
 ## Como rodar
@@ -20,10 +20,14 @@ Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
 |---|---|
 | `index.html` | estrutura da página |
 | `style.css` | tema escuro e layout |
-| `script.js` | lógica do cronômetro |
+| `script.js` | lógica do cronômetro e persistência |
+
+## Feito
+
+- [x] salvar o total de ciclos no localStorage (reinicia a contagem a cada dia)
 
 ## O que quero melhorar
 
-- [ ] salvar o total de ciclos no localStorage
 - [ ] modo escuro/claro
 - [ ] atalho de teclado para iniciar e pausar
+- [ ] notificação do navegador quando o ciclo termina

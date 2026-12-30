@@ -5,11 +5,40 @@ const modeLabel = document.getElementById('mode');
 const cyclesEl = document.getElementById('cycles');
 const chips = document.querySelectorAll('.chip');
 
+const STORAGE_CYCLES = 'pomodoro:ciclos';
+const STORAGE_DAY = 'pomodoro:dia';
+
 let totalSeconds = 25 * 60;
 let remaining = totalSeconds;
 let intervalId = null;
 let running = false;
 let cycles = 0;
+
+function today() {
+  const d = new Date();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + month + '-' + day;
+}
+
+function loadCycles() {
+  try {
+    if (localStorage.getItem(STORAGE_DAY) !== today()) return 0;
+    const saved = Number(localStorage.getItem(STORAGE_CYCLES));
+    return Number.isFinite(saved) && saved > 0 ? saved : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function saveCycles() {
+  try {
+    localStorage.setItem(STORAGE_DAY, today());
+    localStorage.setItem(STORAGE_CYCLES, String(cycles));
+  } catch (e) {
+    // localStorage indisponível: o contador vale só para esta sessão
+  }
+}
 
 function format(seconds) {
   const m = String(Math.floor(seconds / 60)).padStart(2, '0');
@@ -72,6 +101,7 @@ function finish() {
   modeLabel.textContent = 'Tempo! Ciclo concluído';
   cycles += 1;
   cyclesEl.textContent = cycles;
+  saveCycles();
 }
 
 function reset() {
@@ -108,4 +138,6 @@ chips.forEach(function (chip) {
   });
 });
 
+cycles = loadCycles();
+cyclesEl.textContent = cycles;
 render();

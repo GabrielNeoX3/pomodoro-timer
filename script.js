@@ -3,10 +3,12 @@ const startBtn = document.getElementById('start');
 const resetBtn = document.getElementById('reset');
 const modeLabel = document.getElementById('mode');
 const cyclesEl = document.getElementById('cycles');
+const themeBtn = document.getElementById('theme');
 const chips = document.querySelectorAll('.chip');
 
 const STORAGE_CYCLES = 'pomodoro:ciclos';
 const STORAGE_DAY = 'pomodoro:dia';
+const STORAGE_THEME = 'pomodoro:tema';
 
 let totalSeconds = 25 * 60;
 let remaining = totalSeconds;
@@ -37,6 +39,34 @@ function saveCycles() {
     localStorage.setItem(STORAGE_CYCLES, String(cycles));
   } catch (e) {
     // localStorage indisponível: o contador vale só para esta sessão
+  }
+}
+
+function applyTheme(theme) {
+  if (theme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeBtn.textContent = '☀️';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeBtn.textContent = '🌙';
+  }
+}
+
+function loadTheme() {
+  try {
+    return localStorage.getItem(STORAGE_THEME) === 'light' ? 'light' : 'dark';
+  } catch (e) {
+    return 'dark';
+  }
+}
+
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  try {
+    localStorage.setItem(STORAGE_THEME, next);
+  } catch (e) {
+    // sem persistência: o tema volta ao padrao ao recarregar
   }
 }
 
@@ -128,6 +158,8 @@ startBtn.addEventListener('click', function () {
 
 resetBtn.addEventListener('click', reset);
 
+themeBtn.addEventListener('click', toggleTheme);
+
 chips.forEach(function (chip) {
   chip.addEventListener('click', function () {
     chips.forEach(function (c) {
@@ -138,6 +170,7 @@ chips.forEach(function (chip) {
   });
 });
 
+applyTheme(loadTheme());
 cycles = loadCycles();
 cyclesEl.textContent = cycles;
 render();

@@ -1,3 +1,31 @@
+:root {
+  --bg: #0f1117;
+  --card: #171a23;
+  --border: #252a36;
+  --text: #e8ecf3;
+  --muted: #7c869c;
+  --btn-bg: #1f2430;
+  --btn-border: #2f3646;
+  --accent: #2e9bf0;
+  --accent-hover: #48aaf5;
+  --accent-text: #0b1018;
+  --chip-text: #9aa5b8;
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --border: #dfe4ec;
+  --text: #1a1f2b;
+  --muted: #6b7484;
+  --btn-bg: #eef1f7;
+  --btn-border: #d3dae6;
+  --accent: #1e7fd4;
+  --accent-hover: #2b8fe6;
+  --accent-text: #ffffff;
+  --chip-text: #5c6577;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -9,26 +37,50 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0f1117;
-  color: #e8ecf3;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .app {
+  position: relative;
   width: 100%;
   max-width: 360px;
   padding: 32px 24px;
   text-align: center;
-  background: #171a23;
-  border: 1px solid #252a36;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 16px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--btn-border);
+  border-radius: 10px;
+  background: var(--btn-bg);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--btn-border);
 }
 
 .label {
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #7c869c;
+  color: var(--muted);
 }
 
 .clock {
@@ -47,28 +99,28 @@ body {
 
 .btn {
   padding: 12px 24px;
-  border: 1px solid #2f3646;
+  border: 1px solid var(--btn-border);
   border-radius: 10px;
-  background: #1f2430;
-  color: #e8ecf3;
+  background: var(--btn-bg);
+  color: var(--text);
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .btn:hover {
-  background: #2a3140;
+  background: var(--btn-border);
 }
 
 .btn.primary {
-  background: #2e9bf0;
-  border-color: #2e9bf0;
-  color: #0b1018;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
 .btn.primary:hover {
-  background: #48aaf5;
+  background: var(--accent-hover);
 }
 
 .modes {
@@ -80,22 +132,22 @@ body {
 
 .chip {
   padding: 6px 12px;
-  border: 1px solid #2f3646;
+  border: 1px solid var(--btn-border);
   border-radius: 999px;
   background: transparent;
-  color: #9aa5b8;
+  color: var(--chip-text);
   font-size: 0.8rem;
   cursor: pointer;
 }
 
 .chip.active {
-  background: #2e9bf0;
-  border-color: #2e9bf0;
-  color: #0b1018;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .cycles {
   margin-top: 24px;
   font-size: 0.85rem;
-  color: #7c869c;
+  color: var(--muted);
 }

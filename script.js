@@ -66,7 +66,7 @@ function toggleTheme() {
   try {
     localStorage.setItem(STORAGE_THEME, next);
   } catch (e) {
-    // sem persistência: o tema volta ao padrao ao recarregar
+    // sem persistência: o tema volta ao padrão ao recarregar
   }
 }
 
@@ -168,6 +168,24 @@ chips.forEach(function (chip) {
     chip.classList.add('active');
     setMinutes(Number(chip.dataset.minutes));
   });
+});
+
+document.addEventListener('keydown', function (event) {
+  // se o foco está em um botão, o próprio botão já dispara o clique no espaço
+  if (event.target.tagName === 'BUTTON') return;
+
+  if (event.code === 'Space') {
+    event.preventDefault();
+    if (running) {
+      stop();
+    } else {
+      start();
+    }
+  }
+
+  if (event.key === 'r' || event.key === 'R') {
+    reset();
+  }
 });
 
 applyTheme(loadTheme());
